@@ -1,7 +1,6 @@
 # Bifrost for Android
 
-[Download the latest release](https://github.com/skytech45/bifrost-releases/releases/latest)
+- [Bifrost Tunnel](https://github.com/skytech45/bifrost-releases/releases/tag/v1.0.2) includes the full VPN client and WARP options.
+- [Bifrost Lite](https://github.com/skytech45/bifrost-releases/releases/tag/v1.0.1) provides Cloudflare WARP.
 
-Choose **Bifrost Lite** for Cloudflare WARP or **Bifrost Tunnel** for the full VPN client. Install one module through KernelSU or Magisk and reboot.
-
-Only the two Bifrost ZIPs are installable. GitHub's automatic source archives contain this README and public update metadata.
+Install one module ZIP through KernelSU or Magisk and reboot. GitHub's automatic source archives contain only this README and public update metadata.
