@@ -1,8 +1,8 @@
 {
   "id": "bifrost_lite",
-  "version": "v1.0.5",
-  "versionCode": 101057,
-  "zipUrl": "https://github.com/skytech45/bifrost-releases/releases/download/v1.0.5/Bifrost-Lite-v1.0.5.zip",
-  "sha256": "6498df3cc0835bc59f618e9e49df8547af6466d48cf125e37a485696524a165f",
+  "version": "v1.0.6",
+  "versionCode": 101058,
+  "zipUrl": "https://github.com/skytech45/bifrost-releases/releases/download/v1.0.6/Bifrost-Lite-v1.0.6.zip",
+  "sha256": "824c87c6a2e672eb73c8eab4fc8c8a8f724931011a54392c5acc5b0e085bd106",
   "changelog": "https://raw.githubusercontent.com/skytech45/bifrost-releases/main/updates/changes.md"
 }
