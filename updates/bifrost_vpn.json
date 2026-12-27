@@ -1,8 +1,8 @@
 {
   "id": "bifrost_vpn",
-  "version": "v1.0.6",
-  "versionCode": 1010544,
-  "zipUrl": "https://github.com/skytech45/bifrost-releases/releases/download/v1.0.6/Bifrost-Tunnel-v1.0.6.zip",
-  "sha256": "6d7848e4ac92cb1e65799c76b5153e8e31994d7b29651bc825601d9a3c814b90",
+  "version": "v1.0.6-enhanced",
+  "versionCode": 1010546,
+  "zipUrl": "https://github.com/skytech45/bifrost-releases/releases/download/v1.0.6-enhanced/Bifrost-Tunnel-v1.0.6-enhanced.zip",
+  "sha256": "6371bb9283c850fc365a4dbdab3fea5cd6fc7c57413d59df5120fc757b0d3b7a",
   "changelog": "https://raw.githubusercontent.com/skytech45/bifrost-releases/main/updates/changes.md"
 }
