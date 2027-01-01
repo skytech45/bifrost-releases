@@ -1,23 +1,23 @@
-# Bifrost Lite and Bifrost Tunnel v1.0.7
+# Bifrost Lite and Bifrost Tunnel v1.0.8
 
-## Firewall recovery after restart
+## Faster Wi-Fi and mobile switching
 
-Both modules check the live IPv4 and IPv6 firewall rules again after installing them. If Android drops a rule, the supervisor restores the app UID barriers, cancels the previous connectivity check and verifies the new path before reopening app traffic. These repairs can start while the selected uplink is still offline.
+Both modules now check for a changed uplink before waiting to retry a failed connection. Previously, a retry could delay detection of a new network for up to 80 seconds. A new route, address or interface resets the old delay. Retries on the same uplink wait 5 seconds, then 10, then at most 20 seconds.
 
-The startup helper checks for a missing watcher at intervals of up to 15 seconds during the first two minutes after Android reports that boot is complete. A temporary failure to read the Android system process ID no longer triggers a tunnel restart.
+The supervisor listens for link, address and route changes. If the Android network monitor is unavailable or exits, timed polling continues. Both modules check the new uplink twice with a 100 ms pause between samples.
 
-If both startup processes are lost later, opening the WebUI can restart supervision when setup is complete and both autostart and the VPN are enabled. This respects a manual stop, disabled autostart and disabled or removed modules. A normal command-line status query stays read-only.
+**Any Uplink can use mobile data.** After two consecutive Wi-Fi connectivity failures, the module prefers an available mobile route for 60 seconds. Ethernet keeps priority. Choose **Wi-Fi Only** to avoid mobile data charges. Explicit network and interface selections stay in effect.
 
-The WebUI retries a failed firewall check once. If either family remains unconfirmed, the warning takes priority over cached connection state. Lite also clears its old exit address while offline. Mobile Data mode recognizes additional Android IPv4 translation interfaces, including `v4-ccmni0` and `v4-pdp0`.
+## Startup and protection
 
-## Installation and checks
+Both modules check readiness more frequently during startup and skip a fixed wait after an Android framework restart. Lite's Auto mode reuses the last verified protocol and now saves that preference atomically. A burst of network events no longer counts as multiple failed Tunnel core status checks in the same second.
 
-Install the ZIP matching your existing module in KernelSU or Magisk, then reboot. Keep Strict protection selected. Wait for **Kill switch on** and a verified connection. A mobile-only selection still requires a compatible mobile route.
+Strict mode keeps app access closed while the new path is being verified. The supervisor log records when the uplink settles and when app routing and TLS pass, so you can distinguish time spent waiting for Android from tunnel startup time.
 
-If the warning persists, check root access and the **Logs** tab. The root manager must run at least one startup hook for unattended protection. If it skips every hook, opening the WebUI can help restore a previously enabled session, but protection before recovery cannot be assumed.
+## Install or update
 
-## Verification
+Install **one** ZIP in KernelSU or Magisk and reboot. Choose **Bifrost Lite** for Cloudflare WARP or **Bifrost Tunnel** for the full VPN client and WARP options. When upgrading, use the ZIP matching your installed module. Both version codes are higher than v1.0.8-rc1.
 
-Lite upgraded from v1.0.6 Enhanced on an Android 17 Pixel 10 Pro XL emulator with KernelSU. In one reboot test, the supervisor started at 18 seconds, detected Wi-Fi at 51 seconds and switched to Ethernet at 60 seconds. App routing and TLS passed at 66 seconds without opening the WebUI. A separate unprivileged HTTPS request to GitHub returned HTTP 200 with a verified certificate.
+## Test coverage
 
-Both variants passed isolated Android 17 checks for missing IPv4 and IPv6 firewall rules, cancellation of stale verification and selection of a simulated `v4-ccmni0` uplink. Only Lite was installed for the Android 17 reboot test. Physical carrier networks remain untested.
+Both modules passed simulated Wi-Fi and mobile handoffs, including a switch during retry backoff. Isolated Android 17 tests exercised route notifications, a simulated mobile interface and polling fallback. In one Lite reboot test on an Android 17 Pixel emulator, the uplink settled 31 seconds after the service started and app routing and TLS passed 7 seconds later. Startup time varies with network availability. The mobile interfaces were simulated. Physical carrier handoffs and a full Tunnel reboot were not tested.
